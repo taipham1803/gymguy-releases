@@ -22,3 +22,18 @@
     apply(lang);
   });
 })();
+
+// Promo video: sound toggle; respect reduced motion (no autoplay).
+(function () {
+  var v = document.getElementById("promo");
+  if (!v) return;
+  var btn = document.querySelector(".sound");
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay"); v.pause(); v.controls = true;
+  }
+  if (btn) btn.addEventListener("click", function () {
+    v.muted = !v.muted;
+    if (!v.muted) { if (v.currentTime > 1 && v.paused === false) v.currentTime = 0; v.play().catch(function () {}); }
+    btn.setAttribute("aria-pressed", String(!v.muted));
+  });
+})();
